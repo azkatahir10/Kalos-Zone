@@ -1,0 +1,6 @@
+{
+  "name": "Kalos_Zone | Beauty and Glow",
+  "description": "100% authentic makeup and skincare curated by Kalos_Zone with Easypaisa and nationwide Cash on Delivery across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

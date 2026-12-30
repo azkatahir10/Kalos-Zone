@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A beauty product displayed in the Kalos_Zone storefront catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["makeup", "skincare", "tools", "sets"] },
+        "categoryLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 1200 },
+        "price": { "type": "number" },
+        "image": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "imageAlt": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "tag": { "type": "string", "maxLength": 40 },
+        "sizeLabel": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "variants": { "type": "array" },
+        "highlights": { "type": "array" },
+        "howToUse": { "type": "string", "maxLength": 600 },
+        "ingredients": { "type": "string", "maxLength": 800 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "category", "categoryLabel", "tagline", "description", "price", "image", "imageAlt", "sizeLabel", "variants", "highlights", "howToUse", "ingredients", "rating", "reviewCount", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A customer order containing delivery details, payment method, and line items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 3, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "shipping": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["easypaisa", "cod"] },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "customerCity": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "customerAddress": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "customerPostalCode": { "type": "string", "maxLength": 20 },
+        "customerNotes": { "type": "string", "maxLength": 500 },
+        "trxId": { "type": "string", "maxLength": 80 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Confirmation",
+            "Verifying Easypaisa",
+            "Confirmed",
+            "Packed",
+            "Dispatched",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "items",
+        "subtotal",
+        "shipping",
+        "total",
+        "paymentMethod",
+        "customerName",
+        "customerPhone",
+        "customerCity",
+        "customerAddress",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Publicly readable store contact, shipping, and announcement settings managed by admins.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "instagramHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "instagramUrl": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "tiktokHandle": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "tiktokUrl": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "whatsappNumber": { "type": "string", "minLength": 8, "maxLength": 20, "pattern": "^[0-9]+$" },
+        "easypaisaTitle": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "easypaisaNumber": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "freeDeliveryThreshold": { "type": "number" },
+        "standardShippingFee": { "type": "number" },
+        "announcementText": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "instagramHandle",
+        "instagramUrl",
+        "tiktokHandle",
+        "tiktokUrl",
+        "whatsappNumber",
+        "easypaisaTitle",
+        "easypaisaNumber",
+        "freeDeliveryThreshold",
+        "standardShippingFee",
+        "announcementText",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized admin role document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "note": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products readable by all shoppers and writable only by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII. Readable/updatable/deletable only by admins or the authenticated order owner."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store configuration (document ID 'store') readable publicly and writable only by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role grants readable and writable only by verified admins."
+    }
+  }
+}
